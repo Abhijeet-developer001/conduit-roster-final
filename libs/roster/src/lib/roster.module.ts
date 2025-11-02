@@ -1,8 +1,12 @@
-import { NgModule } from '@angular/core';
-import { HttpClientModule } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
+import { Module } from '@nestjs/common';
+import { MikroOrmModule } from '@mikro-orm/nestjs';
+import { RosterService } from './roster.service';
+import { RosterController } from './roster.controller';
+import { User } from '../user/user.entity';
 
-@NgModule({
-  imports: [CommonModule, HttpClientModule],
+@Module({
+  imports: [MikroOrmModule.forFeature([User])],
+  controllers: [RosterController],
+  providers: [RosterService],
 })
 export class RosterModule {}
