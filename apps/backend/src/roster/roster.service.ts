@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { EntityManager, QueryBuilder } from '@mikro-orm/core';
+import { EntityManager } from '@mikro-orm/core';
 import { User } from '../user/user.entity';
 import { Article } from '../article/article.entity';
 import { RosterUser } from './roster.interface';
