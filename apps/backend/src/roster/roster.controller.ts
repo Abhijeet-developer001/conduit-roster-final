@@ -25,7 +25,7 @@ export class RosterController {
       },
     },
   })
-  async getRoster(@InjectMikroORM() em: MikroORM): Promise<{ roster: RosterUser[] }> {
+  async getRoster(@InjectMikroORM() em: EntityManager): Promise<{ roster: RosterUser[] }> {
     return { roster: await this.service.getRoster(em.em) };
   }
 }
