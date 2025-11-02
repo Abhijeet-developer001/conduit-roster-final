@@ -4,7 +4,7 @@ import { InjectMikroORM } from '@mikro-orm/nestjs';
 import { MikroORM } from '@mikro-orm/core';
 import { RosterService } from './roster.service';
 import { RosterUser } from './roster.interface';
-import { Public } from '../user/auth';
+import { Public } from '../user/auth.middleware';
 
 @Controller('roster')
 export class RosterController {
@@ -12,7 +12,7 @@ export class RosterController {
 
   @Public()
   @Get()
-  @ApiOkResponse({ type: [RosterUser] })
+  @ApiOkResponse({ type: RosterUser, isArray: true })
   async getRoster(@InjectMikroORM() orm: MikroORM): Promise<{ roster: RosterUser[] }> {
     return { roster: await this.service.getRoster(orm.em) };
   }

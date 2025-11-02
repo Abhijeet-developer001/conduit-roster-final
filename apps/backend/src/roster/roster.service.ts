@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { EntityManager } from '@mikro-orm/core';
+import { EntityManager, QueryBuilder } from '@mikro-orm/core';
 import { User } from '../user/user.entity';
 import { Article } from '../article/article.entity';
 import { RosterUser } from './roster.interface';
@@ -13,7 +13,7 @@ export class RosterService {
       .select(['u.username', 'COUNT(a.id) as totalArticles', 'SUM(a.favoritesCount) as totalFavorites', 'MIN(a.createdAt) as firstArticleDate'])
       .orderBy({ totalArticles: 'DESC' });
 
-    const results = await qb.execute('get');
+    const results: any[] = await qb.execute('get');
     return results.map(r => ({
       username: r.username,
       profileUrl: `/profile/${r.username}`,
