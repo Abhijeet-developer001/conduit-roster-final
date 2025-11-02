@@ -7,7 +7,7 @@ import { RosterUser } from './roster.interface';
 @Injectable()
 export class RosterService {
   async getRoster(em: EntityManager): Promise<RosterUser[]> {
-    const qb = em.createQueryBuilder(User, 'u')
+    const qb = em.em.createQueryBuilder(User, 'u')
       .leftJoin(Article, 'a', 'a.author.id = u.id')
       .groupBy('u.id')
       .select(['u.username', 'COUNT(a.id) as totalArticles', 'SUM(a.favoritesCount) as totalFavorites', 'MIN(a.createdAt) as firstArticleDate'])

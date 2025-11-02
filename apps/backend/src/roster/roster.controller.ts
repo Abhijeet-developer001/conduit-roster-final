@@ -1,7 +1,7 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOkResponse } from '@nestjs/swagger';
 import { InjectMikroORM } from '@mikro-orm/nestjs';
-import { EntityManager } from '@mikro-orm/nestjs';
+import { MikroORM } from '@mikro-orm/core';
 import { RosterService } from './roster.service';
 import { RosterUser } from './roster.interface';
 
@@ -25,7 +25,7 @@ export class RosterController {
       },
     },
   })
-  async getRoster(@InjectMikroORM() em: EntityManager): Promise<{ roster: RosterUser[] }> {
+  async getRoster(@InjectMikroORM() em: MikroORM): Promise<{ roster: RosterUser[] }> {
     return { roster: await this.service.getRoster(em.em) };
   }
 }
