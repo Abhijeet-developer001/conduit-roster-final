@@ -1,4 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+
+interface RosterUser {
+  username: string;
+  profileUrl: string;
+  totalArticles: number;
+  totalFavorites: number;
+  firstArticleDate: string;
+}
 
 @Component({
   selector: 'realworld-roster',
@@ -8,4 +17,12 @@ import { Component } from '@angular/core';
   imports: [],
   standalone: true,
 })
-export class RosterComponent {}
+export class RosterComponent implements OnInit {
+  roster: RosterUser[] = [];
+
+  constructor(private http: HttpClient) {}
+
+  ngOnInit() {
+    this.http.get<{ roster: RosterUser[] }>('/api/roster').subscribe(data => this.roster = data.roster);
+  }
+}
