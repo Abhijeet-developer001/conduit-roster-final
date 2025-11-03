@@ -1,9 +1,8 @@
-import { Route } from '@angular/router';
+import { Routes } from '@angular/router';
 import { RosterComponent } from './roster.component';
 
-export const ROSTER_ROUTES: Route[] = [
-  {
-    path: '',
-    component: RosterComponent,
-  },
+const ROSTER_ROUTES: Routes = [
+  { path: '', component: RosterComponent },
 ];
+
+export default ROSTER_ROUTES;

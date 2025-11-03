@@ -15,8 +15,8 @@ import { InitialMigration } from './src/migrations/InitialMigration';
 export default defineConfig({
   host: '127.0.0.1',
   port: 3306,
-  user: 'conduit',
-  password: 'conduit',
+  user: 'root',
+  password: 'password',
   dbName: 'conduit',
   migrations: {
     migrationsList: [

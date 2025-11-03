@@ -2,14 +2,28 @@ import { ApplicationConfig } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideRouterStore } from '@ngrx/router-store';
 import { ngrxFormsEffects, ngrxFormsFeature } from '@realworld/core/forms';
-import { authFeature, authGuard, tokenInterceptor, authFunctionalEffects } from '@realworld/auth/data-access';
+import {
+  authFeature,
+  authGuard,
+  tokenInterceptor,
+  authFunctionalEffects,
+} from '@realworld/auth/data-access';
 import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
-import { errorHandlerEffects, errorHandlerFeature, errorHandlingInterceptor } from '@realworld/core/error-handler';
+import {
+  errorHandlerEffects,
+  errorHandlerFeature,
+  errorHandlingInterceptor,
+} from '@realworld/core/error-handler';
 import { provideEffects } from '@ngrx/effects';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { API_URL } from '@realworld/core/http-client';
 import { environment } from '../environments/environment';
+
+/**
+ * Full application configuration for the Angular standalone app.
+ * Includes all existing routes + the new 'roster' lazy route.
+ */
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter([
@@ -20,47 +34,82 @@ export const appConfig: ApplicationConfig = {
       },
       {
         path: 'home',
-        loadChildren: () => import('@realworld/home/src/lib/home.routes').then((home) => home.HOME_ROUTES),
+        loadChildren: () =>
+          import('@realworld/home/src/lib/home.routes').then(
+            (home) => home.HOME_ROUTES
+          ),
       },
       {
         path: 'login',
-        loadComponent: () => import('@realworld/auth/feature-auth').then((m) => m.LoginComponent),
+        loadComponent: () =>
+          import('@realworld/auth/feature-auth').then(
+            (m) => m.LoginComponent
+          ),
       },
       {
         path: 'register',
-        loadComponent: () => import('@realworld/auth/feature-auth').then((m) => m.RegisterComponent),
+        loadComponent: () =>
+          import('@realworld/auth/feature-auth').then(
+            (m) => m.RegisterComponent
+          ),
       },
       {
         path: 'article',
-        loadChildren: () => import('@realworld/articles/article').then((m) => m.ARTICLE_ROUTES),
+        loadChildren: () =>
+          import('@realworld/articles/article').then(
+            (m) => m.ARTICLE_ROUTES
+          ),
       },
       {
         path: 'settings',
         loadComponent: () =>
-          import('@realworld/settings/feature-settings').then((settings) => settings.SettingsComponent),
+          import('@realworld/settings/feature-settings').then(
+            (s) => s.SettingsComponent
+          ),
       },
       {
         path: 'editor',
-        loadChildren: () => import('@realworld/articles/article-edit').then((article) => article.ARTICLE_EDIT_ROUTES),
+        loadChildren: () =>
+          import('@realworld/articles/article-edit').then(
+            (a) => a.ARTICLE_EDIT_ROUTES
+          ),
         canActivate: [authGuard],
       },
       {
         path: 'profile',
-        loadChildren: () => import('@realworld/profile/feature-profile').then((profile) => profile.PROFILE_ROUTES),
+        loadChildren: () =>
+          import('@realworld/profile/feature-profile').then(
+            (p) => p.PROFILE_ROUTES
+          ),
       },
+
+      // ✅ lazy load the roster feature library
       {
         path: 'roster',
-        loadChildren: () => import('@realworld/roster/src/lib/roster.routes').then((m) => m.ROSTER_ROUTES),
+        loadChildren: () =>
+          import('@realworld/roster').then((m) => m.default),
       },
     ]),
+
+    // --- NGRX store setup ---
     provideStore({
       auth: authFeature.reducer,
       errorHandler: errorHandlerFeature.reducer,
       ngrxForms: ngrxFormsFeature.reducer,
     }),
-    provideEffects(errorHandlerEffects, ngrxFormsEffects, authFunctionalEffects),
+
+    provideEffects(
+      errorHandlerEffects,
+      ngrxFormsEffects,
+      authFunctionalEffects
+    ),
+
     provideRouterStore(),
-    provideHttpClient(withInterceptors([errorHandlingInterceptor, tokenInterceptor])),
+
+    provideHttpClient(
+      withInterceptors([errorHandlingInterceptor, tokenInterceptor])
+    ),
+
     !environment.production ? provideStoreDevtools() : [],
     { provide: API_URL, useValue: environment.api_url },
   ],

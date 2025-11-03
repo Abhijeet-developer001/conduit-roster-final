@@ -1,6 +1,8 @@
 <h1>Conduit Roster</h1>
-<div *ngIf="!roster.length">Loading...</div>
-<table *ngIf="roster.length" class="table table-striped">
+
+<div *ngIf="isLoading">Loading...</div>
+
+<table *ngIf="!isLoading && roster.length" class="table table-striped">
   <thead>
     <tr>
       <th>Username</th>
@@ -11,10 +13,14 @@
   </thead>
   <tbody>
     <tr *ngFor="let user of roster">
-      <td><a [routerLink]="user.profileUrl">{{user.username}}</a></td>
-      <td>{{user.totalArticles}}</td>
-      <td>{{user.totalFavorites}}</td>
-      <td>{{user.firstArticleDate || '-' | date:'shortDate'}}</td>
+      <td>
+        <a [routerLink]="['/profile', user.username]">{{ user.username }}</a>
+      </td>
+      <td>{{ user.totalArticles }}</td>
+      <td>{{ user.totalFavorites }}</td>
+      <td>{{ user.firstArticleDate | date: 'shortDate' }}</td>
     </tr>
   </tbody>
 </table>
+
+<div *ngIf="!isLoading && !roster.length">No contributors found.</div>

@@ -19,7 +19,10 @@
         "polyfills": "apps/frontend/src/polyfills.ts",
         "tsConfig": "apps/frontend/tsconfig.app.json",
         "aot": true,
-        "assets": ["apps/frontend/src/favicon.ico", "apps/frontend/src/assets"],
+        "assets": [
+          "apps/frontend/src/favicon.ico",
+          "apps/frontend/src/assets"
+        ],
         "styles": ["apps/frontend/src/styles.scss"],
         "scripts": []
       },
@@ -70,7 +73,9 @@
         },
         "development": {
           "browserTarget": "frontend:build:development",
-          "proxyConfig": "apps/frontend/proxy.conf.json",
+          // ✅ This makes the Angular dev server proxy all API requests to the backend
+          "proxyConfig": "proxy.conf.json",
+          // optional, allows localhost cross-origin relaxed
           "disableHostCheck": true
         }
       },
@@ -85,7 +90,10 @@
     "lint": {
       "executor": "@nx/linter:eslint",
       "options": {
-        "lintFilePatterns": ["apps/frontend/src/**/*.ts", "apps/frontend/src/**/*.html"]
+        "lintFilePatterns": [
+          "apps/frontend/src/**/*.ts",
+          "apps/frontend/src/**/*.html"
+        ]
       },
       "outputs": ["{options.outputFile}"]
     },
